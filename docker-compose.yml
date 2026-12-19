@@ -1,0 +1,52 @@
+services:
+  backend:
+    image: rishab4u/health-checks-backend:1.0
+    container_name: hco-backend
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: /data/monitoring.db
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/docs')"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    volumes:
+      - backend-data:/data
+    restart: unless-stopped
+
+  frontend:
+    image: rishab4u/health-checks-frontend
+    container_name: hco-frontend
+    ports:
+      - "5500:5500"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  monitoring-agent:
+    image: rishab4u/health-checks-monitoring-agent
+    container_name: hco-agent
+    environment:
+      BACKEND_URL: http://backend:8000
+    volumes:
+      - agent-data:/app/data
+      - agent-reports:/app/reports
+      - agent-logs:/app/logs
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  backend-data:
+  agent-data:
+  agent-reports:
+  agent-logs:
+

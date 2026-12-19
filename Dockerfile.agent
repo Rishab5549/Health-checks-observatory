@@ -1,0 +1,57 @@
+FROM python:3.14-slim AS builder
+
+WORKDIR /app
+
+RUN python -m venv /opt/venv
+
+ENV PATH="/opt/venv/bin:$PATH"
+
+COPY requirements-agent.txt .
+
+RUN pip install --no-cache-dir -r requirements-agent.txt
+
+
+#####################
+#Stage 2 : runtime
+#####################
+
+
+FROM python:3.14-slim AS runtime
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+bash \
+cron \
+procps \
+iproute2 \
+util-linux \
+coreutils \
+gawk \
+grep \
+&& rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /opt/venv /opt/venv
+
+COPY config.sh main.sh archive-reports.sh ./
+COPY collectors/ ./collectors/
+COPY agent.py formatter.py ./
+
+RUN mkdir -p /app/data /app/logs /app/reports \
+ && chmod +x /app/*.sh /app/collectors/*.sh
+
+
+ENV PATH="/opt/venv/bin:$PATH"
+ENV BASE_PATH="/app"
+ENV PYTHONUNBUFFERED=1
+ENV BACKEND_URL="http://backend:8000"
+
+RUN echo 'PATH=/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin' \
+    > /etc/cron.d/health-monitor \
+    && echo 'BACKEND_URL=http://backend:8000' \
+    >> /etc/cron.d/health-monitor \
+    && echo '* * * * * root cd /app && /usr/bin/flock -n /tmp/health.lock /bin/bash /app/main.sh >> /proc/1/fd/1 2>&1' \
+    >> /etc/cron.d/health-monitor \
+    && chmod 0644 /etc/cron.d/health-monitor
+
+CMD ["cron","-f"]

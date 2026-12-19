@@ -1,0 +1,447 @@
+/* =====================================
+   GLOBAL STYLING
+===================================== */
+
+:root {
+    --background: #f5f7fa;
+    --surface: #ffffff;
+    --text: #171c24;
+    --muted: #738092;
+    --border: #e5e9ef;
+    --blue: #478df5;
+    --green: #087e43;
+    --red: #dc3545;
+    --yellow: #b7791f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.header h1 {
+    margin: 0 0 7px;
+    font-size: 22px;
+}
+
+.header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* =====================================
+   BUTTONS AND INPUTS
+===================================== */
+
+button,
+select {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+}
+
+button:hover {
+    background: #edf3ff;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+
+/* =====================================
+   MAIN LAYOUT
+===================================== */
+
+.container {
+    max-width: 1250px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.panel h2 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   SERVER OVERVIEW
+===================================== */
+
+.server-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.server-header h2 {
+    font-size: 23px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   STATUS BADGES
+===================================== */
+
+.badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.healthy {
+    background: #daf5e5;
+    color: #087e43;
+}
+
+.failed,
+.critical {
+    background: #fde3e3;
+    color: #b42318;
+}
+
+.warning {
+    background: #fff1cf;
+    color: #9a6700;
+}
+
+.neutral {
+    background: #e9edf2;
+    color: #586678;
+}
+
+
+/* =====================================
+   METRIC CARDS
+===================================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.metric-card {
+    background: #fafbfc;
+    border: 1px solid #edf0f3;
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.metric-card h3 {
+    color: #687487;
+    font-size: 14px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.metric-value {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    background: #e8edf3;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 13px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--blue);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+#memory-bar {
+    background: #10a66c;
+}
+
+#disk-bar {
+    background: #e6a23c;
+}
+
+
+/* =====================================
+   HISTORICAL PERFORMANCE
+===================================== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px 0 15px;
+}
+
+.section-heading h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.chart-panel h3 {
+    font-size: 17px;
+    margin-top: 0;
+}
+
+.chart-container {
+    position: relative;
+    height: 270px;
+    width: 100%;
+}
+
+
+/* =====================================
+   PROCESSES AND COLLECTORS
+===================================== */
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 20px;
+}
+
+.subheading {
+    margin-top: 28px;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   TABLES
+===================================== */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    background: #fafbfc;
+}
+
+th,
+td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    overflow-wrap: anywhere;
+}
+
+tbody tr:hover {
+    background: #f8fbff;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+
+/* =====================================
+   COLLECTOR HEALTH
+===================================== */
+
+.collector-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.collector-row:last-child {
+    border-bottom: none;
+}
+
+
+/* =====================================
+   ALERT MESSAGES
+===================================== */
+
+.alert-message {
+    background: #fff5f5;
+    border-left: 4px solid var(--red);
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.success-message {
+    background: #effaf3;
+    color: var(--green);
+    padding: 13px;
+    border-radius: 7px;
+}
+
+.error-message {
+    color: var(--red);
+}
+
+
+/* =====================================
+   HISTORICAL REPORT DETAILS
+===================================== */
+
+#report-details {
+    background: #f4f6f9;
+    padding: 20px;
+    border-radius: 8px;
+    overflow: auto;
+    max-height: 400px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .charts-grid,
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0 12px;
+        margin-top: 15px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .server-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .metric-value {
+        font-size: 27px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Health Checks Observatory</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+            <h1>Health Checks Observatory</h1>
+            <p>Linux Infrastructure Monitoring Dashboard</p>
+        </div>
+
+        <div class="header-actions">
+
+            <span id="connection-status" class="badge neutral">
+                Connecting...
+            </span>
+
+            <button id="refresh-button" type="button">
+                Refresh
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- SERVER OVERVIEW -->
+
+        <section class="panel">
+
+            <div class="server-header">
+
+                <div>
+
+                    <p class="muted">MONITORED SERVER</p>
+
+                    <h2 id="hostname">Loading...</h2>
+
+                    <p id="timestamp" class="muted">
+                        Waiting for latest report...
+                    </p>
+
+                </div>
+
+                <span id="system-health" class="badge neutral">
+                    UNKNOWN
+                </span>
+
+            </div>
+
+
+            <!-- SYSTEM METRICS -->
+
+            <div class="metrics-grid">
+
+                <!-- CPU -->
+
+                <div class="metric-card">
+
+                    <h3>CPU Usage</h3>
+
+                    <div id="cpu-usage" class="metric-value">
+                        --
+                    </div>
+
+                    <div class="progress">
+                        <div id="cpu-bar" class="progress-fill"></div>
+                    </div>
+
+                    <p id="cpu-details" class="muted">
+                        Loading...
+                    </p>
+
+                </div>
+
+
+                <!-- MEMORY -->
+
+                <div class="metric-card">
+
+                    <h3>Memory Usage</h3>
+
+                    <div id="memory-usage" class="metric-value">
+                        --
+                    </div>
+
+                    <div class="progress">
+                        <div id="memory-bar" class="progress-fill"></div>
+                    </div>
+
+                    <p id="memory-details" class="muted">
+                        Loading...
+                    </p>
+
+                </div>
+
+
+                <!-- DISK -->
+
+                <div class="metric-card">
+
+                    <h3>Root Disk Usage</h3>
+
+                    <div id="disk-usage" class="metric-value">
+                        --
+                    </div>
+
+                    <div class="progress">
+                        <div id="disk-bar" class="progress-fill"></div>
+                    </div>
+
+                    <p id="disk-details" class="muted">
+                        Loading...
+                    </p>
+
+                </div>
+
+
+                <!-- ALERTS -->
+
+                <div class="metric-card">
+
+                    <h3>Report Alerts</h3>
+
+                    <div id="active-alerts" class="metric-value">
+                        --
+                    </div>
+
+                    <p id="alert-details" class="muted">
+                        Loading...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORICAL PERFORMANCE -->
+
+        <section class="section-heading">
+
+            <div>
+
+                <h2>Historical Performance</h2>
+
+                <p class="muted">
+                    CPU, memory and disk utilization history
+                </p>
+
+            </div>
+
+            <label for="history-limit">
+                Show reports:
+
+                <select id="history-limit">
+                    <option value="20">Last 20</option>
+                    <option value="60" selected>Last 60</option>
+                    <option value="100">Last 100</option>
+                    <option value="200">Last 200</option>
+                </select>
+
+            </label>
+
+        </section>
+
+
+        <!-- CHARTS -->
+
+        <div class="charts-grid">
+
+            <!-- CPU CHART -->
+
+            <section class="panel chart-panel">
+
+                <h3>CPU Utilization</h3>
+
+                <p class="muted">
+                    Historical CPU usage (%)
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="cpu-chart"></canvas>
+                </div>
+
+                <p id="cpu-chart-status" class="muted">
+                    Loading measurements...
+                </p>
+
+            </section>
+
+
+            <!-- MEMORY CHART -->
+
+            <section class="panel chart-panel">
+
+                <h3>Memory Utilization</h3>
+
+                <p class="muted">
+                    Historical memory usage (%)
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="memory-chart"></canvas>
+                </div>
+
+                <p id="memory-chart-status" class="muted">
+                    Loading measurements...
+                </p>
+
+            </section>
+
+
+            <!-- DISK CHART -->
+
+            <section class="panel chart-panel">
+
+                <h3>Root Disk Utilization</h3>
+
+                <p class="muted">
+                    Historical root filesystem usage (%)
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="disk-chart"></canvas>
+                </div>
+
+                <p id="disk-chart-status" class="muted">
+                    Loading measurements...
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- PROCESSES AND COLLECTOR HEALTH -->
+
+        <div class="two-columns">
+
+            <!-- TOP PROCESSES -->
+
+            <section class="panel">
+
+                <h2>Top Processes</h2>
+
+                <p class="muted">
+                    Processes consuming the most CPU
+                </p>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>PID</th>
+                                <th>Process</th>
+                                <th>CPU</th>
+                                <th>Memory</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="process-table">
+
+                            <tr>
+                                <td colspan="4">Loading processes...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- COLLECTOR HEALTH -->
+
+            <section class="panel">
+
+                <h2>Collector Health</h2>
+
+                <p class="muted">
+                    Status of monitoring collectors
+                </p>
+
+                <div id="collector-container">
+                    Loading collector information...
+                </div>
+
+
+                <!-- ALERT MESSAGES -->
+
+                <h3 class="subheading">
+                    Alerts and Collector Messages
+                </h3>
+
+                <div id="alerts-container">
+                    Loading alerts...
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- NETWORK MONITORING -->
+
+        <section class="panel">
+
+            <h2>Network Interfaces</h2>
+
+            <p class="muted">
+                Network interface information and traffic statistics
+            </p>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Interface</th>
+                            <th>IP Address</th>
+                            <th>State</th>
+                            <th>RX Bytes</th>
+                            <th>TX Bytes</th>
+                            <th>Errors</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="network-table">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading network information...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORICAL REPORTS -->
+
+        <section class="panel">
+
+            <h2>Historical Reports</h2>
+
+            <p class="muted">
+                Previously stored monitoring reports
+            </p>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Report ID</th>
+                            <th>Hostname</th>
+                            <th>Timestamp</th>
+                            <th>System Health</th>
+                            <th>Action</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="history-table">
+
+                        <tr>
+                            <td colspan="5">
+                                Loading report history...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- INDIVIDUAL REPORT INSPECTION -->
+
+            <h3 class="subheading">
+                Selected Report Details
+            </h3>
+
+            <pre id="report-details">Select a report to inspect its JSON data.</pre>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>Health Checks Observatory</p>
+        <p>Linux Infrastructure Monitoring</p>
+
+    </footer>
+
+
+    <!-- CHART.JS LIBRARY -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- OUR JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
