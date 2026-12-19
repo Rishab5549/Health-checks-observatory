@@ -11,11 +11,10 @@ Rather than building a standalone script, I focused on developing a deployable s
 
 ## Dashboard Preview
 
-<!-- Add your dashboard screenshots here -->
 
-![Dashboard Preview](screenshots/dashboard.png)
+https://github.com/user-attachments/assets/08c65e06-6ba6-4b5b-ae2f-39490f8da0d1
 
-*More screenshots and a demonstration video will be added here.*
+
 
 ---
 
@@ -111,7 +110,6 @@ The application is deployed using Docker Compose and published Docker Hub images
 - Host-level monitoring support through appropriate Linux namespaces and read-only host filesystem access.
 - Automated SQLite backups to Amazon S3 using IAM roles and scheduled uploads.
 - Database restoration and recovery workflows.
-- Improved monitoring and deployment reliability.
 
 ---
 
