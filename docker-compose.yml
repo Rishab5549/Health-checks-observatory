@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: rishab4u/health-checks-frontend
+    image: rishab4u/health-checks-frontend:1.0
     container_name: hco-frontend
     ports:
       - "5500:5500"
@@ -31,14 +31,22 @@ services:
     restart: unless-stopped
 
   monitoring-agent:
-    image: rishab4u/health-checks-monitoring-agent
+    image: rishab4u/health-checks-agent:1.2
     container_name: hco-agent
+    pid: host
+    network_mode: host
     environment:
-      BACKEND_URL: http://backend:8000
+      BACKEND_URL: http://127.0.0.1:8000
     volumes:
       - agent-data:/app/data
       - agent-reports:/app/reports
       - agent-logs:/app/logs
+      - type: bind
+        source: /
+        target: /host
+        read_only: true
+        bind:
+          propagation: rslave
     depends_on:
       backend:
         condition: service_healthy
